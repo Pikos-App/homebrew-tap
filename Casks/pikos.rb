@@ -1,6 +1,6 @@
 cask "pikos" do
-  version "0.5.0"
-  sha256 "323f1d8acaa9dba217787f803f50b515fdf4a469e38d99efe723e6663e43fa30"
+  version "0.5.1"
+  sha256 "2aaa57b6c0b28a8807a7a0824fa14b64927a141d968ae008f2dec9875b257d53"
 
   url "https://github.com/pikos-app/pikos/releases/download/v#{version}/Pikos-macos-universal.dmg"
   name "Pikos"

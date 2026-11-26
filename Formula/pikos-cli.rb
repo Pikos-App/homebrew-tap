@@ -10,12 +10,12 @@ class PikosCli < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/pikos-app/pikos/releases/download/v0.5.0/pikos-cli-0.5.0-aarch64-apple-darwin.tar.gz"
-      sha256 "1ef23ef94e5268df4c432569874692936ae7947c5844692ea12133b0ef24bc45"
+      url "https://github.com/pikos-app/pikos/releases/download/v0.5.1/pikos-cli-0.5.1-aarch64-apple-darwin.tar.gz"
+      sha256 "a48676c2f3e7b223e973f9ed121a8a15415e4e3f7bf46447521d40bf7283a765"
     end
     on_intel do
-      url "https://github.com/pikos-app/pikos/releases/download/v0.5.0/pikos-cli-0.5.0-x86_64-apple-darwin.tar.gz"
-      sha256 "c329aac72143b88423d28dc133b8b92a2c76d3d40d1281d7a489abf5aabdcb26"
+      url "https://github.com/pikos-app/pikos/releases/download/v0.5.1/pikos-cli-0.5.1-x86_64-apple-darwin.tar.gz"
+      sha256 "a2438573c66d10dd4b63417cfc69170d9ce695542afb6528c64f852e54ef4a63"
     end
   end
 
@@ -23,8 +23,8 @@ class PikosCli < Formula
   # current Homebrew refuses to parse. Only x86_64 is published.
   on_linux do
     on_intel do
-      url "https://github.com/pikos-app/pikos/releases/download/v0.5.0/pikos-cli-0.5.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "fd665368a916050e4dc7ca969290b16f82b89b3715a3a332ef785bdd57cf65bb"
+      url "https://github.com/pikos-app/pikos/releases/download/v0.5.1/pikos-cli-0.5.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "b11003fb3d197b6fc51d7ef1b60129dab937d65ba957d21b14e3a33879013ee8"
     end
   end
 

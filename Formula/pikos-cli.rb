@@ -3,19 +3,14 @@ class PikosCli < Formula
   homepage "https://pikos.app/"
   license "BUSL-1.1"
 
-  # Only `pikos add` needs it: the natural-language parser is single-sourced in
-  # the TypeScript core and runs in a one-shot node subprocess. Every other
-  # command is pure Rust against SQLite.
-  depends_on "node"
-
   on_macos do
     on_arm do
-      url "https://github.com/pikos-app/pikos/releases/download/v0.5.1/pikos-cli-0.5.1-aarch64-apple-darwin.tar.gz"
-      sha256 "a48676c2f3e7b223e973f9ed121a8a15415e4e3f7bf46447521d40bf7283a765"
+      url "https://github.com/pikos-app/pikos/releases/download/v0.6.0/pikos-cli-0.6.0-aarch64-apple-darwin.tar.gz"
+      sha256 "468eb8b37e5d0ce46569842069b9ebd2bf32b510980e129d868abd03a34361e3"
     end
     on_intel do
-      url "https://github.com/pikos-app/pikos/releases/download/v0.5.1/pikos-cli-0.5.1-x86_64-apple-darwin.tar.gz"
-      sha256 "a2438573c66d10dd4b63417cfc69170d9ce695542afb6528c64f852e54ef4a63"
+      url "https://github.com/pikos-app/pikos/releases/download/v0.6.0/pikos-cli-0.6.0-x86_64-apple-darwin.tar.gz"
+      sha256 "386ea72cf3cc33743029690fc009a9e0ff315d709d183766e1cb477ceb6b6ebe"
     end
   end
 
@@ -23,19 +18,13 @@ class PikosCli < Formula
   # current Homebrew refuses to parse. Only x86_64 is published.
   on_linux do
     on_intel do
-      url "https://github.com/pikos-app/pikos/releases/download/v0.5.1/pikos-cli-0.5.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "b11003fb3d197b6fc51d7ef1b60129dab937d65ba957d21b14e3a33879013ee8"
+      url "https://github.com/pikos-app/pikos/releases/download/v0.6.0/pikos-cli-0.6.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "2993fea06274b50ceae51968b8d12a365f248f53508637f639e25adffbc314d7"
     end
   end
 
   def install
-    libexec.install "bin/pikos"
-    libexec.install "bridge"
-    # Pinned rather than left to the binary's relative lookup, which resolves
-    # against the real executable path and would miss the bridge if Homebrew's
-    # bin entry were ever followed differently.
-    (bin/"pikos").write_env_script libexec/"pikos",
-                                   PIKOS_BRIDGE_JS: libexec/"bridge/bridge.mjs"
+    bin.install "bin/pikos"
     doc.install "README.md"
   end
 
